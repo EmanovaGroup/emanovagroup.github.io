@@ -42,7 +42,7 @@ Tamamlanmas&#305;n&#305;n ard&#305;ndan sat&#305;&#351;a sunulan daireler, b&#24
 <h2>Proje Videosu</h2>
 
 <div class="project-video">
-<video controls preload="metadata" poster="images/semikler/semikler-2.jpeg">
+<video controls preload="none" playsinline poster="images/semikler/semikler-2.jpeg">
 <source src="videos/semikler.mp4" type="video/mp4">
 Taray&#305;c&#305;n&#305;z video oynatmay&#305; desteklemiyor.
 </video>
@@ -51,10 +51,10 @@ Taray&#305;c&#305;n&#305;z video oynatmay&#305; desteklemiyor.
 <h2>Proje Galerisi</h2>
 
 <div class="project-gallery" aria-label="&#350;emikler proje foto&#287;raflar&#305;">
-<figure><img src="images/semikler/semikler-2.jpeg" alt="&#350;emikler projesi d&#305;&#351; cephe" loading="lazy"></figure>
-<figure><img src="images/semikler/semikler-1.jpeg" alt="&#350;emikler projesi mutfak" loading="lazy"></figure>
-<figure><img src="images/semikler/semikler-3.jpeg" alt="&#350;emikler projesi banyo" loading="lazy"></figure>
-<figure><img src="images/semikler/semikler-4.jpeg" alt="&#350;emikler projesi salon" loading="lazy"></figure>
+<figure><img src="images/semikler/semikler-2.jpeg" alt="&#350;emikler projesi d&#305;&#351; cephe" loading="lazy" decoding="async" width="1536" height="2048"></figure>
+<figure><img src="images/semikler/semikler-1.jpeg" alt="&#350;emikler projesi mutfak" loading="lazy" decoding="async" width="1536" height="2048"></figure>
+<figure><img src="images/semikler/semikler-3.jpeg" alt="&#350;emikler projesi banyo" loading="lazy" decoding="async" width="1536" height="2048"></figure>
+<figure><img src="images/semikler/semikler-4.jpeg" alt="&#350;emikler projesi salon" loading="lazy" decoding="async" width="1536" height="2048"></figure>
 </div>
 
 </div>
@@ -69,5 +69,6 @@ fetch("navbar.html")
   .then(d => document.getElementById("navbar").innerHTML = d);
 </script>
 
+<script src="script.js" defer></script>
 </body>
 </html>

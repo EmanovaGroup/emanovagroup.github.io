@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planlanan Projeler | Emanova Group</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="navbar"></div>
+<main class="coming">
+  <div>
+    <p class="eyebrow">PLANLANAN PROJELER</p>
+    <h1>Yakında</h1>
+    <a class="button outline" href="index.html#projects">Projelere dön</a>
+  </div>
+</main>
+<footer class="footer">
+  <p>© 2026 Emanova Group</p>
+</footer>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(d => document.getElementById("navbar").innerHTML = d);
+</script>
+<script src="script.js" defer></script>
+</body>
+</html>

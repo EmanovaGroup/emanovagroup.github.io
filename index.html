@@ -40,6 +40,7 @@
       <div class="dropdown-content">
         <a href="tamamlanan-projeler.html">Tamamlanan Projeler</a>
         <a href="devam-eden-projeler.html">Devam Eden Projeler</a>
+        <a href="planlanan-projeler.html">Planlanan Projeler</a>
       </div>
     </div>
     <a href="#contact">İletişim</a>
@@ -107,28 +108,10 @@
 
 </section>
 
-<!-- PROJECTS -->
-<section class="projects" id="projects">
-
-  <div class="section-title reveal">
-    <h2>PROJELER</h2>
-  </div>
-
-  <div class="grid">
-
-    <a class="card card-with-image reveal" href="semikler.html">
-      <img src="images/semikler/semikler-cover.png" alt="Şemikler projesi dış cephe">
-      <h3>Şemikler</h3>
-    </a>
-
-    <a class="card card-with-image reveal" href="novalife-bakirli.html">
-      <span class="card-image card-image-novalife"><img src="images/novalife-bakirli/novalife-cover.png" alt="Nova Life Bakırlı proje görünümü"></span>
-      <h3>Nova Life Bakırlı</h3>
-    </a>
-
-  </div>
-
-</section>
+<!-- PROJECTS, PHILOSOPHY & VALUES -->
+<section class="projects emanova-projects" id="projects"><div class="section-heading reveal"><h2>PROJELER</h2><p>Şemikler'de başlayan, Bakırlı'da devam eden bir mimari yolculuk.</p></div><div class="project-grid"><article class="project-card reveal"><a href="semikler.html" class="project-picture"><img src="images/optimized/semikler-cover-1440.webp" srcset="images/optimized/semikler-cover-720.webp 720w, images/optimized/semikler-cover-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 46vw" decoding="async" alt="Şemikler proje görseli" loading="lazy"><span class="project-status">Tamamlanan proje</span></a><div class="project-body"><p class="meta">Denizli · Şemikler</p><h3><a href="semikler.html">Şemikler</a></h3><div class="project-bottom"><span>6 adet 2+1 daire</span><a class="text-link" href="semikler.html">Projeyi incele <span aria-hidden="true">↗</span></a></div></div></article><article class="project-card reveal"><a href="novalife-bakirli.html" class="project-picture"><img src="images/optimized/novalife-cover-921.webp" srcset="images/optimized/novalife-cover-720.webp 720w, images/optimized/novalife-cover-921.webp 921w" sizes="(max-width: 700px) 100vw, 46vw" decoding="async" alt="Nova Life Bakırlı proje görseli" loading="lazy"><span class="project-status">Devam eden proje</span></a><div class="project-body"><p class="meta">Denizli · Bakırlı</p><h3><a href="novalife-bakirli.html">Nova Life Bakırlı</a></h3><div class="project-bottom"><span>4 konut · 1 ticari alan</span><a class="text-link" href="novalife-bakirli.html">Projeyi incele <span aria-hidden="true">↗</span></a></div></div></article></div><a href="planlanan-projeler.html" class="upcoming reveal"><div><p class="eyebrow">PLANLANAN PROJELER</p><h3>Yakında</h3></div><span class="text-link">Keşfet <span aria-hidden="true">↗</span></span></a></section>
+<section class="philosophy"><div class="emanova-wrap philosophy-grid"><div class="philosophy-image reveal"><img src="images/optimized/philosophy-1200.webp" srcset="images/optimized/philosophy-720.webp 720w, images/optimized/philosophy-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 43vw" decoding="async" alt="Şemikler projesi iç mekânı" loading="lazy"><span>MİMARİ YAKLAŞIM</span></div><div class="philosophy-copy reveal"><p class="eyebrow">EMANOVA'NIN FELSEFESİ</p><h2>ESTETİK.<br>MODERN.<br>AKILCI.</h2><p>Adımızı oluşturan üç değer, tasarımdan mühendisliğe ve yatırıma kadar her projemize yön verir. Bugünü düşünürken geleceğe kalıcı değer bırakmayı hedefliyoruz.</p><a href="hakkimizda.html" class="button outline-dark">EMANOVA’YI KEŞFET</a></div></div></section>
+<section class="values"><div class="emanova-wrap values-grid reveal"><div><p class="eyebrow">KALİTE VE GÜVEN</p><h2>HER DETAYDA<br>BİR ANLAYIŞ</h2></div><div class="value-list"><article><h3>Estetik tasarım</h3><p>Mimari uyum ve yaşam alanlarının işlevselliği.</p></article><article><h3>Modern mühendislik</h3><p>Yapı üretiminde teknik disiplin ve özen.</p></article><article><h3>Akılcı yaklaşım</h3><p>Kalıcı değer ve geleceği gözeten yatırım anlayışı.</p></article></div></div></section>
 
 <!-- CONTACT -->
 <section class="contact reveal" id="contact">
@@ -181,33 +164,42 @@
 <script>
 const topBtn = document.getElementById("topBtn");
 
+const compact = window.matchMedia("(max-width: 700px), (pointer: coarse)");
+const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+let scrollTick = false;
+const navbar = document.querySelector(".navbar");
+function updateScroll() {
+  const y = window.scrollY;
+  topBtn.style.display = y > 300 ? "block" : "none";
+  if (!compact.matches) navbar.classList.toggle("scrolled", y > 80);
+  scrollTick = false;
+}
 window.addEventListener("scroll", () => {
-  topBtn.style.display = window.scrollY > 300 ? "block" : "none";
-});
-
+  if (!scrollTick) {
+    scrollTick = true;
+    requestAnimationFrame(updateScroll);
+  }
+}, {passive:true});
+updateScroll();
 topBtn.onclick = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0, behavior:compact.matches || motionReduced.matches ? "auto" : "smooth"});
 };
-
-/* REVEAL */
-const observer = new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("active");
-    }
-  });
-},{threshold:0.15});
-
-document.querySelectorAll(".reveal").forEach(el=>{
-  observer.observe(el);
-});
-
-/* NAV SCROLL */
-window.addEventListener("scroll", () => {
-  document.querySelector(".navbar")
-    .classList.toggle("scrolled", window.scrollY > 80);
-});
+const reveals = document.querySelectorAll(".reveal");
+if (compact.matches || motionReduced.matches || !("IntersectionObserver" in window)) {
+  reveals.forEach(el => el.classList.add("active"));
+} else {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el => observer.observe(el));
+}
 </script>
 
+<script src="script.js" defer></script>
 </body>
 </html>
